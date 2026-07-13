@@ -17,7 +17,7 @@ window.PORTFOLIO_PROJECTS = {
     ],
     business: {
       question: "How does expected credit loss change across risk stages, contractual horizons and macro scenarios, and which assumptions drive the movement?",
-      context: "Public data lacks observed reporting-date SICR, Stage 3 and servicing balances. A credible portfolio project must preserve that limitation while still demonstrating ECL mechanics, stress sensitivity and governance.",
+      context: "Public data does not include observed reporting-date SICR, Stage 3 or servicing balances. The analysis therefore limits ECL and stress conclusions to the available evidence.",
       output: "Two separated ECL views, account-level cash-shortfall logic, scenario stress, sensitivity, reverse stress, concentration, bridges, a formula-audited Excel model and a risk committee memo."
     },
     dataLayers: [
@@ -34,7 +34,7 @@ window.PORTFOLIO_PROJECTS = {
       { name: "Stage 3 fallback", expression: "ECL_Stage3 = EAD - discounted recoveries; fallback EAD x LGD", meaning: "Defines the method while acknowledging primary Stage 3 is not assessable.", use: "Synthetic control cases only in this project." }
     ],
     process: [
-      { title: "Lock methodology before calculation", text: "Define reporting date, population, PD basis, stage hierarchy, EAD/LGD/EIR assumptions and stop controls.", evidence: "Phase 1 gate 11/11 PASS" },
+      { title: "Lock methodology before calculation", text: "Define reporting date, population, PD basis, stage hierarchy, EAD/LGD/EIR assumptions and stop controls.", evidence: "Methodology definition controls: 11/11 passed" },
       { title: "Reconcile the eligible population", text: "Bridge policy accounts from the Risk System Rule Implementation project to enriched contractual fields and retain positive reporting-date balance proxies.", evidence: "186,566 accounts" },
       { title: "Build PD term structure and stage views", text: "Calculate monthly marginal PD and separate View A 12-month evidence from View B lifetime proxy sensitivity.", evidence: "Stage 1/2 account-level outputs" },
       { title: "Estimate LGD, EAD and discounting", text: "Apply frozen FICO-based LGD proxies, contractual-balance EAD and observed rate as EIR proxy.", evidence: "$1.179B current EAD proxy" },
@@ -110,13 +110,13 @@ window.PORTFOLIO_PROJECTS = {
       "Independent review evidence is prepared, but independent validation and organisational sign-off have not been performed."
     ],
     employerValues: [
-      { title: "Impairment mechanics", text: "I can implement monthly marginal PD, lifetime horizon, LGD/EAD and discounting logic." },
-      { title: "Stress interpretation", text: "I can separate base, weighted, downside, severe and reverse-stress views." },
-      { title: "Accounting-risk judgment", text: "I can distinguish analytical sensitivity from an accounting provision and state missing evidence clearly." }
+      { title: "Impairment mechanics", text: "Monthly marginal PD, lifetime horizon, LGD/EAD and discounting logic are implemented and reconciled." },
+      { title: "Stress interpretation", text: "Base, weighted, downside, severe and reverse-stress views are separated for decision use." },
+      { title: "Accounting-risk judgment", text: "Analytical sensitivity is distinguished from an accounting provision, with missing evidence stated explicitly." }
     ],
     artifacts: [
       { label: "IFRS 9 ECL & Stress Testing README", type: "MD", href: "evidence/project-4/README.md", detail: "Run modes, results and critical limitation" },
-      { label: "Recruiter summary", type: "MD", href: "evidence/project-4/recruiter_summary.md", detail: "One-page case study" },
+      { label: "Executive project summary", type: "MD", href: "evidence/project-4/recruiter_summary.md", detail: "Concise business and risk summary" },
       { label: "Risk committee memo", type: "MD", href: "evidence/project-4/risk_committee_memo.md", detail: "Conclusions and actions" },
       { label: "Validation report", type: "MD", href: "evidence/project-4/validation_report.md", detail: "156/156 result and scope" },
       { label: "Scenario ECL summary", type: "CSV", href: "evidence/project-4/scenario_ecl_summary.csv", detail: "Scenario-level totals and rates" }
