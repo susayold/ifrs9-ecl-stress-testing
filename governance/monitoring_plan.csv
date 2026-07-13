@@ -1,0 +1,8 @@
+metric,cadence,owner,trigger,action
+Total ECL,Monthly,Credit Risk,Variance >10%,RCA and committee escalation
+Stage distribution,Monthly,Portfolio Risk,Stage 2 >25%,Trigger attribution review
+Scenario uplift,Quarterly,Scenario Owner,Downside >50%,Scenario and buffer review
+PD calibration gap,Quarterly,Model Risk,>3pp,Recalibration review
+Critical missing data,Each run,Data Owner,>5%,Release hold
+Top segment concentration,Monthly,Portfolio Risk,>40% ECL,Limit/policy review
+Reconciliation status,Each run,Finance Risk,Any FAIL,Stop release

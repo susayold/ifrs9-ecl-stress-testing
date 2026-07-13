@@ -1,0 +1,7 @@
+source,relative_or_documented_path,usage
+P6 policy input,../06_RiskSystemRuleImplementation/data/project6_policy_input.csv.gz,PD/LGD/EAD lineage and P6 bridge
+P0 enriched accepted,../../FinancialRiskDataCore/data/silver/silver_lendingclub_enriched_accepted.csv.gz,"Term, installment and contractual rate"
+P0 FRED macro,../../FinancialRiskDataCore/data/gold/gold_macro_stress_monthly.csv,Scenario context; not treated as 2018 reporting-date available information
+Packaged P6 reference,inputs/reference_project6/policy_scenario_impact_summary.csv,Portable P6 bridge reference
+Packaged FRED reference,inputs/reference_macro/fred_scenario_context.csv,Portable observed macro context through publication-safe cutoff; post-reporting-date values are scenario context only
+Source manifest,source_manifest.csv,"Hashes, row counts, source IDs, snapshot dates and transformation notes"

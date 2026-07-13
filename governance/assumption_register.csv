@@ -1,0 +1,15 @@
+assumption_id,assumption,value,justification,owner,classification,limitation
+A001,Reporting date,2018-12-31,Fixed snapshot convention,Risk Analytics,Derived,Not a source-system close date
+A002,P3/P6 PD interpretation,Origination-risk proxy,Application-time model lineage,Model Owner,Proxy,Not current or IFRS 9 calibrated PD
+A003,Relative SICR,Disabled in primary layer,No dated current PD,Model Owner,Unavailable,Synthetic controls only
+A004,Watchlist Stage 2 proxy,PD >= 20% / D-E grade,High-risk policy proxy,Credit Risk,Assumption,Not bank-approved SICR
+A005,Current EAD,Contractual balance proxy,Observed loan amount/rate/installment/term,Finance Risk,Proxy,Assumes scheduled payments
+A006,Future EAD,Constant,Conservative MVP base,Finance Risk,Assumption,Linear run-off sensitivity
+A007,Stage 1/2 LGD,P3/P6 loan-level proxy,Frozen P6 input,Credit Risk,Proxy,Not workout/downturn LGD
+A008,Stage 3 LGD,80%,Educational fallback,Credit Risk,Assumption,70/80/90 sensitivity
+A009,EIR,Observed contractual rate,Enriched accepted data,Finance Risk,Proxy,Not full effective-interest schedule
+A010,Scenario weights,15%/60%/25%,Educational governance assumption,Risk Committee,Assumption,Severe excluded
+A011,PD multipliers,0.8x/1.0x/1.35x/2.0x,Transparent scenario assumptions,Scenario Owner,Assumption,No fitted satellite model
+A012,LGD multipliers,0.9x/1.0x/1.15x/1.3x,Transparent scenario assumptions,Scenario Owner,Assumption,Capped at 100%
+A013,EAD multipliers,0.98x/1.0x/1.03x/1.08x,Transparent scenario assumptions,Scenario Owner,Assumption,No behavioural CCF
+A014,Movement bridge,Same-population assumption change,No t-1 snapshot,Finance Risk,Framework,Not IFRS 7 roll-forward

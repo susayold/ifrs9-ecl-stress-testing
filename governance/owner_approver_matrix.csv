@@ -1,0 +1,8 @@
+role,simulated_owner,responsibility,approver
+Model Owner,Credit Risk Analytics,Methodology and outputs,Risk Committee
+Data Owner,Data Governance,Input quality and lineage,CRO
+Business Owner,Credit Risk,Use case and actions,Risk Committee
+Independent Review,Model Risk,Challenge and validation,Model Risk Committee
+Finance Reviewer,Finance/Provisioning,Accounting interpretation,CFO
+Scenario Owner,Economics/Risk,Scenario assumptions,Risk Committee
+Implementation Owner,Risk Systems/IT,Automation controls,COO

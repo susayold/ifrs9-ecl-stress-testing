@@ -1,0 +1,5 @@
+scenario_id,scenario,weight,pd_multiplier,lgd_multiplier,ead_multiplier,description,source,approval_status
+upside,Upside,0.15,0.8,0.9,0.98,Stronger growth and lower unemployment,P0 FRED context plus illustrative management assumption; post-reporting-date values are scenario context only,Portfolio-approved for educational build
+base,Base,0.6,1.0,1.0,1.0,Central expectation,P0 FRED context plus illustrative management assumption; post-reporting-date values are scenario context only,Portfolio-approved for educational build
+downside,Downside,0.25,1.35,1.15,1.03,Slower growth and higher unemployment,P0 FRED context plus illustrative management assumption; post-reporting-date values are scenario context only,Portfolio-approved for educational build
+severe,Severe,0.0,2.0,1.3,1.08,Tail event reported separately,P0 FRED context plus illustrative management assumption; post-reporting-date values are scenario context only,Portfolio-approved for educational build

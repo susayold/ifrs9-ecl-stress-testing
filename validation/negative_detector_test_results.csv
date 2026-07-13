@@ -1,0 +1,11 @@
+detector_test,issue_detected,evidence,status
+Duplicate loan ID,True,Duplicate detector fired,PASS
+Missing PD,True,Missing-PD detector fired,PASS
+PD below zero,True,PD range detector fired,PASS
+PD above one,True,PD range detector fired,PASS
+LGD above one,True,LGD range detector fired,PASS
+Negative EAD,True,EAD range detector fired,PASS
+Negative remaining term,True,Term range detector fired,PASS
+Scenario weights mismatch,True,Weight reconciliation fired,PASS
+Invalid stage,True,Stage-domain detector fired,PASS
+Missing EIR,True,Missing-EIR detector fired,PASS

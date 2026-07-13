@@ -1,0 +1,11 @@
+2026-07-11 01:56:58,484 | project4.01_load_validate_and_reconcile | INFO | START | version=1.2.2 | methodology=1.2
+2026-07-11 01:57:04,057 | project4.01_load_validate_and_reconcile | INFO | PASS | mode=packaged-reviewer | eligible=186566 | runtime=5.58s
+2026-07-11 01:57:24,347 | project4.02_build_pd_and_stage | INFO | PASS | rows=186566 | stage1=96455 | stage2=90111 | stage3=0 | relative_sicr_multiplier=3.0 | runtime=19.44s
+2026-07-11 01:57:38,736 | project4.03_build_lgd_ead_discount | INFO | PASS | rows=186566 | ead=1178651014.66 | runtime=13.17s
+2026-07-11 01:57:50,567 | project4.04_calculate_ecl_scenarios | INFO | PASS | rows=186566 | evidence_constrained_proxy_12m=87487787.66 | proxy_staged_lifetime=118650358.44 | runtime=10.85s
+2026-07-11 01:58:18,588 | project4.05_build_sensitivity_movement_and_benchmarks | INFO | PASS | sensitivities=15 | weighted_ecl=118650358.44 | runtime=26.94s
+2026-07-11 01:58:47,611 | project4.06_generate_excel_and_management_reports | INFO | PASS | workbook=excel/Project4_IFRS9_Style_ECL_Model.xlsx | rows=186566 | runtime=27.75s
+2026-07-11 01:59:00,836 | project4.07_validate_final_outputs | INFO | PASS | checks=156 | runtime=11.81s
+2026-07-11 02:01:03,465 | project4.07_validate_final_outputs | INFO | PASS | checks=156 | runtime=10.68s
+2026-07-13 05:06:54,935 | project4.07_validate_final_outputs | INFO | PASS | checks=156 | runtime=12.14s
+2026-07-13 14:05:51,225 | project4.07_validate_final_outputs | INFO | PASS | checks=156 | runtime=10.99s

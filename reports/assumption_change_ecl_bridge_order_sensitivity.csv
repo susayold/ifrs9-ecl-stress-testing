@@ -1,0 +1,9 @@
+sequence,bridge_step,ecl_change,running_ecl,methodology_note,reverse_order_change,absolute_bucket_difference,difference_as_share_of_total_movement,material_order_effect_flag
+0,Opening ECL - prior assumption set,0.0,47608878.82880977,Same frozen population; prior proxy assumptions,,,,False
+1,Population/scope adjustment,0.0,47608878.82880977,No population change in same-population bridge,,,,False
+2,Staging methodology change,9635119.718032457,57243998.546842225,Watchlist proxy threshold 25% to current hierarchy,16947514.71898429,7312395.000951834,0.10293134435088237,True
+3,PD parameter change,6025041.58895193,63269040.135794155,Prior 0.90x PD scale to current 1.00x,9476810.944979802,3451769.3560278714,0.04858808367968094,False
+4,LGD parameter change,10735609.41925671,74004649.55505086,Flat 35% LGD to loan-level P3/P6 proxy,12432838.54190126,1697229.122644551,0.02389067812153642,False
+5,EAD projection change,53909834.04640454,127914483.6014554,Linear future run-off to constant current EAD,32661308.98481027,21248525.06159427,0.2991002605546637,True
+6,Discounting change,-16621101.210068375,111293382.39138703,No discounting to contractual-rate EIR proxy,-3879878.130139254,12741223.07992912,0.1793490669091158,True
+7,Scenario weight change,7356976.047604755,118650358.43899179,20/65/15 to 15/60/25,3402884.5496456474,3954091.497959107,0.05565891250655183,True

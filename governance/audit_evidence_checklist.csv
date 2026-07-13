@@ -1,0 +1,10 @@
+evidence_item,artifact,status
+Input contract,data_contract/p4_input_contract.csv,Complete
+Population reconciliation,data_contract/population_reconciliation.csv,Complete
+Methodology gate,validation/phase1_methodology_gate.csv,PASS
+Account-level ECL,outputs/ecl_account_level.csv.gz,Complete
+Excel formulas,excel/Project4_IFRS9_Style_ECL_Model.xlsx,Complete
+Scenario governance,scenarios/scenario_governance_register.csv,Complete
+Assumption register,governance/assumption_register.csv,Complete
+Final self-validation,validation/validation_report.md,Pending script 07
+Independent review,validation/independent_review_checklist.csv,Evidence prepared; independent sign-off not performed

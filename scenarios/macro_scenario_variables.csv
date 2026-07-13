@@ -1,0 +1,5 @@
+scenario_id,scenario,gdp_growth_assumption,unemployment_assumption,policy_rate_assumption,inflation_assumption,pd_multiplier,lgd_multiplier,ead_multiplier,mapping_rationale
+upside,Upside,0.03,0.038,0.03,0.02,0.8,0.9,0.98,Expert-judgement scenario; FRED context where available as scenario context
+base,Base,0.025,0.045,0.04,0.025,1.0,1.0,1.0,Central educational assumption
+downside,Downside,0.005,0.065,0.055,0.045,1.35,1.15,1.03,Higher unemployment/rates and weaker growth
+severe,Severe,-0.02,0.09,0.07,0.06,2.0,1.3,1.08,Tail scenario; not probability weighted

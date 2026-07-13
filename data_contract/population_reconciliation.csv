@@ -1,0 +1,11 @@
+reconciliation_step,accounts_affected,reference_count,reason
+P6 source rows,1347681,1347681,Reference source
+Enriched source rows,331865,331865,Term/EIR source
+Common population,325255,325255,One-to-one ID overlap
+Duplicate/invalid IDs excluded,0,325255,DQ exclusion
+Invalid PD excluded,0,325255,DQ exclusion
+Invalid EAD excluded,0,325255,DQ exclusion
+Missing essential fields excluded,0,325255,DQ exclusion
+Future issue date excluded,0,325255,Reporting-date exclusion
+Zero EAD / matured contract excluded,138689,186566,No future exposure
+Eligible ECL population,186566,186566,Final population

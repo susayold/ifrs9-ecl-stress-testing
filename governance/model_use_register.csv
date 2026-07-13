@@ -1,0 +1,6 @@
+use_case,permission,purpose,condition
+Portfolio education,Permitted,Demonstrate IFRS 9-style mechanics,Public-data/proxy disclaimer required
+Recruiter review,Permitted,Evidence risk modeling and governance skills,No production claim
+Accounting provision,Prohibited,Not audited or bank-approved,Requires Finance/Model Risk approval and internal data
+Regulatory submission,Prohibited,No regulatory validation,Out of scope
+Automated credit decision,Prohibited,ECL is not an approval model,Use P3/P6 governed policy instead

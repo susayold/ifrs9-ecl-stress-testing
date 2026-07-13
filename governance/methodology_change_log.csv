@@ -1,0 +1,5 @@
+version,date,change_type,description,status
+v0.1,2026-07-10,Scope,Initial P4 architecture,Approved for planning
+v1.2,2026-07-10,Methodology,"Leakage, current PD, EAD and bridge gates locked",Approved for build
+v1.0-build,2026-07-10,Implementation,Gold portfolio build generated,Pending independent review
+v1.1-remediation,2026-07-10,Validation and portability,"Segment-level benchmark denominator, downside/base concentration uplift, two ECL views and standalone reviewer mode",Self-validation complete; independent review not performed

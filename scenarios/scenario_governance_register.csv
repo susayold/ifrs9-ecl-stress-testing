@@ -1,0 +1,5 @@
+scenario_id,owner,review_cadence,change_trigger,limitation,approver
+upside,Economics/Risk,Quarterly,Macro outlook or model change,Educational assumption,Risk Committee
+base,Economics/Risk,Quarterly,Macro outlook or model change,Educational assumption,Risk Committee
+downside,Economics/Risk,Quarterly,Macro outlook or model change,Educational assumption,Risk Committee
+severe,Economics/Risk,Quarterly,Macro outlook or model change,Educational assumption,Risk Committee

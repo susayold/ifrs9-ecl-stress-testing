@@ -1,0 +1,9 @@
+metric,green,yellow,red,owner,assumption_note
+Weighted ECL uplift vs base,<=10%,>10% to <=20%,>20%,Credit Risk,Educational budget proxy
+Stage 2 share,<=15%,>15% to <=25%,>25%,Portfolio Risk,Proxy stage distribution
+Stage 3 share,<=5%,>5% to <=8%,>8%,Credit Risk,Not assessable without dated indicator
+Downside uplift,<=25%,>25% to <=50%,>50%,Risk Committee,Scenario assumption
+Severe uplift,<=75%,>75% to <=125%,>125%,CRO,Tail stress
+Top segment ECL concentration,<=25%,>25% to <=40%,>40%,Portfolio Risk,Concentration guardrail
+Missing critical input,<1%,>=1% to <=5%,>5%,Data Owner,Release control
+Stage override rate,<2%,>=2% to <=5%,>5%,Model Governance,Unavailable in current source

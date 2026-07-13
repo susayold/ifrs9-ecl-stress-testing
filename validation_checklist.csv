@@ -1,0 +1,157 @@
+check_name,category,critical,status
+Required file: README.md,Files,Yes,PASS
+Required file: business_question.md,Files,Yes,PASS
+Required file: recruiter_summary.md,Files,Yes,PASS
+Required file: limitation_note.md,Files,Yes,PASS
+Required file: main_report.md,Files,Yes,PASS
+Required file: DATA_ACCESS.md,Files,Yes,PASS
+Required file: data_dictionary.csv,Files,Yes,PASS
+Required file: source_mapping.csv,Files,Yes,PASS
+Required file: source_manifest.csv,Files,Yes,PASS
+Required file: requirements.txt,Files,Yes,PASS
+Required file: data_contract/p4_input_contract.csv,Files,Yes,PASS
+Required file: data_contract/p4_data_availability_check.md,Files,Yes,PASS
+Required file: data_contract/population_reconciliation.csv,Files,Yes,PASS
+Required file: data/project4_ecl_input.csv.gz,Files,Yes,PASS
+Required file: data/sample/project4_ecl_input_sample_100k.csv.gz,Files,Yes,PASS
+Required file: data/sample/excel_formula_audit_sample_5k.csv.gz,Files,Yes,PASS
+Required file: outputs/ecl_account_level.csv.gz,Files,Yes,PASS
+Required file: outputs/ecl_by_stage.csv,Files,Yes,PASS
+Required file: outputs/ecl_by_segment.csv,Files,Yes,PASS
+Required file: outputs/scenario_ecl_summary.csv,Files,Yes,PASS
+Required file: outputs/ecl_view_comparison.csv,Files,Yes,PASS
+Required file: outputs/stage_allocation_summary.csv,Files,Yes,PASS
+Required file: outputs/sicr_trigger_summary.csv,Files,Yes,PASS
+Required file: outputs/stage2_proxy_driver_breakdown.csv,Files,Yes,PASS
+Required file: outputs/stage2_proxy_driver_breakdown.md,Files,Yes,PASS
+Required file: outputs/risk_appetite_status.csv,Files,Yes,PASS
+Required file: reports/sensitivity_analysis.csv,Files,Yes,PASS
+Required file: reports/assumption_change_ecl_bridge.csv,Files,Yes,PASS
+Required file: reports/ecl_concentration_analysis.csv,Files,Yes,PASS
+Required file: reports/stress_testing_report.md,Files,Yes,PASS
+Required file: reports/reverse_stress_test.md,Files,Yes,PASS
+Required file: reports/benchmark_comparison.csv,Files,Yes,PASS
+Required file: reports/project6_to_project4_ecl_bridge.csv,Files,Yes,PASS
+Required file: reports/risk_committee_memo.md,Files,Yes,PASS
+Required file: governance/assumption_register.csv,Files,Yes,PASS
+Required file: governance/p4_risk_appetite_register.csv,Files,Yes,PASS
+Required file: governance/owner_approver_matrix.csv,Files,Yes,PASS
+Required file: governance/management_action_library.csv,Files,Yes,PASS
+Required file: governance/monitoring_plan.csv,Files,Yes,PASS
+Required file: governance/exception_register.csv,Files,Yes,PASS
+Required file: governance/audit_evidence_checklist.csv,Files,Yes,PASS
+Required file: validation/phase1_methodology_gate.csv,Files,Yes,PASS
+Required file: validation/post_engine_stage_share_check.csv,Files,Yes,PASS
+Required file: validation/excel_formula_sample_coverage.csv,Files,Yes,PASS
+Required file: validation/independent_review_checklist.csv,Files,Yes,PASS
+Required file: excel/Project4_IFRS9_Style_ECL_Model.xlsx,Files,Yes,PASS
+Required file: scenarios/macro_scenario_register.csv,Files,Yes,PASS
+Required file: scenarios/macro_scenario_variables.csv,Files,Yes,PASS
+Required file: scenarios/scenario_governance_register.csv,Files,Yes,PASS
+Required file: methodology/macro_to_risk_parameter_mapping.md,Files,Yes,PASS
+Required file: inputs/reference_project6/policy_scenario_impact_summary.csv,Files,Yes,PASS
+Required file: inputs/reference_macro/fred_scenario_context.csv,Files,Yes,PASS
+Required file: visuals/scenario_ecl.png,Files,Yes,PASS
+Required file: visuals/ecl_by_stage.png,Files,Yes,PASS
+Required file: visuals/ecl_concentration.png,Files,Yes,PASS
+Eligible rows exceed 100k,Data,Yes,PASS
+Unique loan IDs,Data,Yes,PASS
+PD range 0-1,Data,Yes,PASS
+EAD non-negative,Data,Yes,PASS
+LGD range 0-1,Data,Yes,PASS
+Remaining term positive,Data,Yes,PASS
+EIR non-negative,Data,Yes,PASS
+Bad flag domain,Data,Yes,PASS
+Single reporting date,Data,Yes,PASS
+Phase 1 critical checks pass,Gate,Yes,PASS
+Post-engine stage share check passes,Gate,Yes,PASS
+Account and ECL row count reconcile,Staging,Yes,PASS
+Valid stage domain,Staging,Yes,PASS
+Relative SICR correctly unavailable,Staging,Yes,PASS
+Stage 3 primary is not fabricated,Staging,Yes,PASS
+Terminal bad flag not used as stage reason,Staging,Yes,PASS
+Stage summary counts reconcile,Staging,Yes,PASS
+Stage 2 proxy driver breakdown reconciles,Staging,Yes,PASS
+Stage 2 proxy breakdown contains driver interpretation,Staging,Yes,PASS
+Weighted account ECL arithmetic,ECL,Yes,PASS
+ECL non-negative,ECL,Yes,PASS
+Weighted ECL does not exceed EAD,ECL,Yes,PASS
+Scenario weights sum to 100%,Scenario,Yes,PASS
+Scenario ordering,Scenario,Yes,PASS
+Severe excluded from weighted ECL,Scenario,Yes,PASS
+Account total to scenario summary,Reconciliation,Yes,PASS
+Stage total to account total,Reconciliation,Yes,PASS
+Segment total to account total,Reconciliation,Yes,PASS
+dti_band ECL reconciles,Concentration,Yes,PASS
+fico_band ECL reconciles,Concentration,Yes,PASS
+home_ownership ECL reconciles,Concentration,Yes,PASS
+pd_band ECL reconciles,Concentration,Yes,PASS
+purpose ECL reconciles,Concentration,Yes,PASS
+risk_grade ECL reconciles,Concentration,Yes,PASS
+stage ECL reconciles,Concentration,Yes,PASS
+term ECL reconciles,Concentration,Yes,PASS
+vintage ECL reconciles,Concentration,Yes,PASS
+Downside uplift uses base ECL denominator,Concentration,Yes,PASS
+Legacy weighted-ECL uplift field removed,Concentration,Yes,PASS
+Exactly one Project 4 reference per scope and segment,Benchmark,Yes,PASS
+Project 4 benchmark rows have zero difference,Benchmark,Yes,PASS
+Risk-grade comparisons use grade-level Project 4 denominator,Benchmark,Yes,PASS
+View A account total reconciles,ECL Views,Yes,PASS
+View B account total reconciles,ECL Views,Yes,PASS
+View A retains all eligible accounts on Stage 1 horizon,ECL Views,Yes,PASS
+View B is explicitly labeled proxy-staged lifetime sensitivity,ECL Views,Yes,PASS
+Lifetime PD formula reconciles,PD,Yes,PASS
+Lifetime PD bounded,PD,Yes,PASS
+Sensitivity minimum tests,Reports,Yes,PASS
+Assumption bridge closes,Reports,Yes,PASS
+P6 bridge closes,Reports,Yes,PASS
+Duplicate loan ID,Negative Detector Tests,Yes,PASS
+Missing PD,Negative Detector Tests,Yes,PASS
+PD below zero,Negative Detector Tests,Yes,PASS
+PD above one,Negative Detector Tests,Yes,PASS
+LGD above one,Negative Detector Tests,Yes,PASS
+Negative EAD,Negative Detector Tests,Yes,PASS
+Negative remaining term,Negative Detector Tests,Yes,PASS
+Scenario weights mismatch,Negative Detector Tests,Yes,PASS
+Invalid stage,Negative Detector Tests,Yes,PASS
+Missing EIR,Negative Detector Tests,Yes,PASS
+Workbook has exactly 13 sheets,Excel,Yes,PASS
+Formula audit contains formulas,Excel,Yes,PASS
+No formula error tokens,Excel,Yes,PASS
+Cached Excel formula equals Python sample,Excel,Yes,PASS
+Excel/Python reconciliation checks pass,Excel,Yes,PASS
+Formula reconciliation is explicitly scoped to 5k sample,Excel,Yes,PASS
+Formula reconciliation sample is stratified,Excel,Yes,PASS
+"Full portfolio is labeled loaded summary, not formula recalculation",Excel,Yes,PASS
+Stratified formula sample has 5k rows,Excel,Yes,PASS
+Stratified sample covers all portfolio strata,Excel,Yes,PASS
+Excel coverage table has required fields,Excel,Yes,PASS
+Formula sample includes both major loan terms,Excel,Yes,PASS
+Governance file populated: assumption_register.csv,Governance,Yes,PASS
+Governance file populated: p4_risk_appetite_register.csv,Governance,Yes,PASS
+Governance file populated: owner_approver_matrix.csv,Governance,Yes,PASS
+Governance file populated: management_action_library.csv,Governance,Yes,PASS
+Governance file populated: monitoring_plan.csv,Governance,Yes,PASS
+Governance file populated: exception_register.csv,Governance,Yes,PASS
+Governance file populated: audit_evidence_checklist.csv,Governance,Yes,PASS
+Macro reference has provenance status,Macro Provenance,Yes,PASS
+Macro reference stops before unavailable 2026-06 CPI release,Macro Provenance,Yes,PASS
+Source manifest has required lineage columns,Source Provenance,Yes,PASS
+Source manifest hashes populated,Source Provenance,Yes,PASS
+Analytical input hash reconciles to manifest,Source Provenance,Yes,PASS
+FRED manifest includes source series IDs,Source Provenance,Yes,PASS
+Required non-production disclaimer,Claims,Yes,PASS
+Stage 3 limitation visible,Claims,Yes,PASS
+Population wording is positive contractual-balance proxy,Claims,Yes,PASS
+"Macro claim is scenario/parameter stress, not fitted model",Claims,Yes,PASS
+Independent review is not overclaimed,Claims,Yes,PASS
+Pinned requirements file covers runtime packages,Reproducibility,Yes,PASS
+No personal Windows user path remains in scripts,Reproducibility,Yes,PASS
+Risk committee memo includes order-dependency caveat,Claims,Yes,PASS
+Risk committee memo highlights EAD sensitivity,Claims,Yes,PASS
+Main report explains Grade D benchmark divergence,Claims,Yes,PASS
+Limitation note opens with broad Stage 2 proxy warning,Claims,Yes,PASS
+Stage 2 driver note explains trigger dependence,Claims,Yes,PASS
+Management action library includes EAD methodology review,Governance,Yes,PASS
+Full ZIP forward-slash paths,Packaging,Yes,PASS
+Light ZIP forward-slash paths,Packaging,Yes,PASS

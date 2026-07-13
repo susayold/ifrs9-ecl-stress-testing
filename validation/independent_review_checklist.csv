@@ -1,0 +1,11 @@
+review_question,evidence,review_status
+Business objective,README.md; business_question.md,Evidence prepared
+Population appropriate,population_reconciliation.csv,Evidence prepared
+Proxies disclosed,limitation_note.md; assumption_register.csv,Evidence prepared
+Stage criteria reproducible,sicr_stage_logic.md; script 02,Evidence prepared
+Scenarios governed,macro_scenario_register.csv,Evidence prepared
+Outputs self-reconciled,validation_report.md,Evidence prepared; independent sign-off not performed
+README avoids overclaim,README.md,Evidence prepared
+Package core rerunnable,scripts 01-07; included project4_ecl_input.csv.gz; DATA_ACCESS.md,Evidence prepared
+Full author rebuild dependencies,Project 0 and Project 6; DATA_ACCESS.md,Externally dependent and explicitly disclosed
+Independent reviewer conclusion,Independent reviewer name/sign-off,Not performed

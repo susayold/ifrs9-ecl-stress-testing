@@ -1,0 +1,3 @@
+trigger_combination,trigger_count,stage,accounts,non_additive_note
+0|0|0|0|0|0|0|0,0,Stage 1,96455,All-trigger combinations; primary attribution remains mutually exclusive
+0|0|0|0|1|1|1|0,3,Stage 2,90111,All-trigger combinations; primary attribution remains mutually exclusive

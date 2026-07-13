@@ -1,0 +1,13 @@
+metric_or_artifact,source,script,output,status
+Eligible population,data/project4_ecl_input.csv.gz,script 01,population_reconciliation.csv,PASS
+Stage allocation,project4_ecl_input.csv.gz,script 02,stage_allocation_summary.csv,PASS
+Weighted ECL,risk_parameters.csv.gz,script 04,scenario_ecl_summary.csv,PASS
+Two-view ECL comparison,risk_parameters.csv.gz,script 04,ecl_view_comparison.csv,PASS
+Sensitivity,ecl_account_level.csv.gz,script 05,sensitivity_analysis.csv,PASS
+Benchmark denominator,ecl_account_level.csv.gz,script 05,benchmark_comparison.csv,PASS
+Macro parameter mapping,macro_scenario_variables.csv + packaged FRED context,scripts 01/04,macro_to_risk_parameter_mapping.md,PASS
+P6 bridge,P6 policy reports + common population,script 05,project6_to_project4_ecl_bridge.csv,PASS
+Excel formula audit,ecl_account_level.csv.gz,script 06,Project4_IFRS9_Style_ECL_Model.xlsx,PASS
+Excel sample coverage,ecl_account_level.csv.gz,script 06,excel_formula_sample_coverage.csv,PASS
+Source manifest,packaged artifacts,script 06,source_manifest.csv,PASS
+Final validation,all outputs,script 07,validation_report.md,PASS

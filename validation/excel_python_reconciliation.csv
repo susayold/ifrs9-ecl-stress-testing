@@ -1,0 +1,4 @@
+check,scope,comparison_type,python_value,excel_cached_or_loaded_value,difference,status,note
+Excel formula audit population,5k deterministic stratified sample,Row-count reconciliation,5000.0,5000.0,0.0,PASS,"Visible formulas in 06_ECL_Engine; sample stratified by stage, risk grade, term and vintage"
+5k formula-sample weighted ECL,5k deterministic stratified sample,Excel cached formula vs Python,2345616.1328294524,2345616.1328294524,0.0,PASS,This is the actual Excel/Python formula reconciliation
+Full-portfolio proxy-staged lifetime ECL,"186,566-account Python population",Python output loaded to Excel summary,118650358.43899179,118650358.43899179,0.0,PASS,Loaded summary value; not a full Excel formula recalculation

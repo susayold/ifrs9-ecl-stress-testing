@@ -1,0 +1,24 @@
+field,requirement,use,source,classification,availability_status
+loan_id,Required,Primary key,P6 frozen policy input / enriched accepted overlap,Observed,Available
+reporting_date,Required,Fixed portfolio reference date,2018-12-31 project convention,Derived,Available
+issue_date,Required,Origination date,Enriched accepted data,Observed,Available
+maturity_date,Preferred,Contractual maturity,Issue date plus observed term,Derived,Available
+remaining_term_months,Required,Lifetime ECL horizon,Observed term less months on book,Derived,Available
+pd_origination_proxy,Required,Origination-risk baseline,Frozen P6/P3 formula-first account PD,Proxy,Available
+pd_current_proxy,Conditional,Reporting-date PD,No defensible current signal; computationally held equal to origination PD,Unavailable,Not eligible for relative SICR
+current_state_signal,Conditional,Deterioration signal,Binary terminal outcome label rejected for staging,Unavailable,Not available
+status_deterioration_multiplier,Conditional,Current-PD conversion,Illustrative only in synthetic control cases,Synthetic,Controls testing only
+bad_flag,Validation only,Historical outcome,P6/P3 matured outcome,Observed/derived,Available; prohibited from staging
+loan_status,Required by plan,Stage backstop when date-aligned,Binary terminal outcome; not date-aligned,Unavailable,Excluded from primary staging
+dpd_proxy,Optional,30/90 DPD backstop,No observed monthly DPD,Unavailable,Synthetic controls only
+ead,Required,Reporting-date exposure,"Contractual balance proxy from loan amount, installment, rate and elapsed term",Proxy,Available
+lgd,Required,Loss severity,Frozen P6/P3 FICO-based proxy,Proxy,Available
+recovery_rate,Optional,LGD support,One minus LGD proxy,Derived,Available
+effective_interest_rate,Preferred,Discounting,Observed contractual interest rate as EIR proxy,Proxy,Available
+risk_grade,Required,Segmentation/watchlist proxy,Frozen P6/P3 risk grade,Derived,Available
+fico_band,Optional,Segment analysis,P6/P3,Observed/derived,Available
+dti_band,Optional,Segment analysis,P6/P3,Observed/derived,Available
+term,Preferred,Maturity,Enriched accepted data,Observed,Available
+purpose,Optional,Segment analysis,P6/P3,Observed,Available
+home_ownership,Optional,Segment analysis,P6/P3,Observed,Available
+macro_period,Required,Scenario link,Reporting month,Derived,Available

@@ -1,0 +1,8 @@
+trigger,investigation,management_action,owner,target_timing
+Stage 2 share >25%,Review proxy-stage drivers and data limitations,Obtain longitudinal PD/DPD; do not use for provision,Portfolio Risk,30 days
+Downside uplift >50%,Review scenario and segment contribution,Assess provision/buffer sensitivity,CRO/CFO,Next committee
+Severe uplift >125%,Tail-risk review,Contingency and concentration limits,CRO,Next committee
+Top segment concentration >40%,Term/purpose RCA,"Exposure, term and pricing review",Credit Policy,60 days
+EAD methodology impact exceeds materiality threshold,"Compare constant, amortising and actual servicing-balance approaches",Obtain reporting-date balances and contractual cash-flow schedules; approve an EAD methodology before provisioning use,Finance / Credit Risk / Data Owner,Next committee
+Missing critical data >5%,Data lineage RCA,Release hold and remediation,Data Owner,Immediate
+Calibration gap >3pp,Observed vs predicted review,Recalibrate or management overlay,Model Risk,Quarterly

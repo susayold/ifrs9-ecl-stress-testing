@@ -1,0 +1,157 @@
+category,check_name,critical,status,evidence
+Files,Required file: README.md,Yes,PASS,exists=True
+Files,Required file: business_question.md,Yes,PASS,exists=True
+Files,Required file: recruiter_summary.md,Yes,PASS,exists=True
+Files,Required file: limitation_note.md,Yes,PASS,exists=True
+Files,Required file: main_report.md,Yes,PASS,exists=True
+Files,Required file: DATA_ACCESS.md,Yes,PASS,exists=True
+Files,Required file: data_dictionary.csv,Yes,PASS,exists=True
+Files,Required file: source_mapping.csv,Yes,PASS,exists=True
+Files,Required file: source_manifest.csv,Yes,PASS,exists=True
+Files,Required file: requirements.txt,Yes,PASS,exists=True
+Files,Required file: data_contract/p4_input_contract.csv,Yes,PASS,exists=True
+Files,Required file: data_contract/p4_data_availability_check.md,Yes,PASS,exists=True
+Files,Required file: data_contract/population_reconciliation.csv,Yes,PASS,exists=True
+Files,Required file: data/project4_ecl_input.csv.gz,Yes,PASS,exists=True
+Files,Required file: data/sample/project4_ecl_input_sample_100k.csv.gz,Yes,PASS,exists=True
+Files,Required file: data/sample/excel_formula_audit_sample_5k.csv.gz,Yes,PASS,exists=True
+Files,Required file: outputs/ecl_account_level.csv.gz,Yes,PASS,exists=True
+Files,Required file: outputs/ecl_by_stage.csv,Yes,PASS,exists=True
+Files,Required file: outputs/ecl_by_segment.csv,Yes,PASS,exists=True
+Files,Required file: outputs/scenario_ecl_summary.csv,Yes,PASS,exists=True
+Files,Required file: outputs/ecl_view_comparison.csv,Yes,PASS,exists=True
+Files,Required file: outputs/stage_allocation_summary.csv,Yes,PASS,exists=True
+Files,Required file: outputs/sicr_trigger_summary.csv,Yes,PASS,exists=True
+Files,Required file: outputs/stage2_proxy_driver_breakdown.csv,Yes,PASS,exists=True
+Files,Required file: outputs/stage2_proxy_driver_breakdown.md,Yes,PASS,exists=True
+Files,Required file: outputs/risk_appetite_status.csv,Yes,PASS,exists=True
+Files,Required file: reports/sensitivity_analysis.csv,Yes,PASS,exists=True
+Files,Required file: reports/assumption_change_ecl_bridge.csv,Yes,PASS,exists=True
+Files,Required file: reports/ecl_concentration_analysis.csv,Yes,PASS,exists=True
+Files,Required file: reports/stress_testing_report.md,Yes,PASS,exists=True
+Files,Required file: reports/reverse_stress_test.md,Yes,PASS,exists=True
+Files,Required file: reports/benchmark_comparison.csv,Yes,PASS,exists=True
+Files,Required file: reports/project6_to_project4_ecl_bridge.csv,Yes,PASS,exists=True
+Files,Required file: reports/risk_committee_memo.md,Yes,PASS,exists=True
+Files,Required file: governance/assumption_register.csv,Yes,PASS,exists=True
+Files,Required file: governance/p4_risk_appetite_register.csv,Yes,PASS,exists=True
+Files,Required file: governance/owner_approver_matrix.csv,Yes,PASS,exists=True
+Files,Required file: governance/management_action_library.csv,Yes,PASS,exists=True
+Files,Required file: governance/monitoring_plan.csv,Yes,PASS,exists=True
+Files,Required file: governance/exception_register.csv,Yes,PASS,exists=True
+Files,Required file: governance/audit_evidence_checklist.csv,Yes,PASS,exists=True
+Files,Required file: validation/phase1_methodology_gate.csv,Yes,PASS,exists=True
+Files,Required file: validation/post_engine_stage_share_check.csv,Yes,PASS,exists=True
+Files,Required file: validation/excel_formula_sample_coverage.csv,Yes,PASS,exists=True
+Files,Required file: validation/independent_review_checklist.csv,Yes,PASS,exists=True
+Files,Required file: excel/Project4_IFRS9_Style_ECL_Model.xlsx,Yes,PASS,exists=True
+Files,Required file: scenarios/macro_scenario_register.csv,Yes,PASS,exists=True
+Files,Required file: scenarios/macro_scenario_variables.csv,Yes,PASS,exists=True
+Files,Required file: scenarios/scenario_governance_register.csv,Yes,PASS,exists=True
+Files,Required file: methodology/macro_to_risk_parameter_mapping.md,Yes,PASS,exists=True
+Files,Required file: inputs/reference_project6/policy_scenario_impact_summary.csv,Yes,PASS,exists=True
+Files,Required file: inputs/reference_macro/fred_scenario_context.csv,Yes,PASS,exists=True
+Files,Required file: visuals/scenario_ecl.png,Yes,PASS,exists=True
+Files,Required file: visuals/ecl_by_stage.png,Yes,PASS,exists=True
+Files,Required file: visuals/ecl_concentration.png,Yes,PASS,exists=True
+Data,Eligible rows exceed 100k,Yes,PASS,"rows=186,566"
+Data,Unique loan IDs,Yes,PASS,"unique=186,566"
+Data,PD range 0-1,Yes,PASS,min=0.085232; max=0.331707
+Data,EAD non-negative,Yes,PASS,min=30.40
+Data,LGD range 0-1,Yes,PASS,min=28.00%; max=46.00%
+Data,Remaining term positive,Yes,PASS,min=1
+Data,EIR non-negative,Yes,PASS,min=5.31%
+Data,Bad flag domain,Yes,PASS,"{0: 151142, 1: 35424}"
+Data,Single reporting date,Yes,PASS,dates=1
+Gate,Phase 1 critical checks pass,Yes,PASS,pass=11/11
+Gate,Post-engine stage share check passes,Yes,PASS,"[{'check': 'Stage 2 share difference', 'pre_engine_estimate': 0.483, 'actual': 0.4829979739073571, 'absolute_difference': 2.0260926428261605e-06, 'status': 'PASS'}, {'check': 'Stage 3 share difference', 'pre_engine_estimate': 0.0, 'actual': 0.0, 'absolute_difference': 0.0, 'status': 'PASS'}]"
+Staging,Account and ECL row count reconcile,Yes,PASS,"account=186,566; input=186,566"
+Staging,Valid stage domain,Yes,PASS,"{'Stage 1': 96455, 'Stage 2': 90111}"
+Staging,Relative SICR correctly unavailable,Yes,PASS,0% eligible; documented data limitation
+Staging,Stage 3 primary is not fabricated,Yes,PASS,No date-aligned Stage 3 indicator; risk status is NOT ASSESSABLE
+Staging,Terminal bad flag not used as stage reason,Yes,PASS,No prohibited reason text
+Staging,Stage summary counts reconcile,Yes,PASS,"summary=186,566"
+Staging,Stage 2 proxy driver breakdown reconciles,Yes,PASS,"breakdown=90,111; stage2=90,111"
+Staging,Stage 2 proxy breakdown contains driver interpretation,Yes,PASS,"['stage2_proxy_driver', 'accounts', 'ead', 'avg_pd_12m', 'observed_bad_rate_validation_only', 'stage2_account_share', 'stage2_ead_share', 'interpretation']"
+ECL,Weighted account ECL arithmetic,Yes,PASS,max_abs_diff=0.0000000000
+ECL,ECL non-negative,Yes,PASS,all scenario values >=0
+ECL,Weighted ECL does not exceed EAD,Yes,PASS,max_ratio=0.3343
+Scenario,Scenario weights sum to 100%,Yes,PASS,upside+base+downside=1.0
+Scenario,Scenario ordering,Yes,PASS,"{'upside': 78354649.75084068, 'base': 108566054.67379127, 'downside': 167030112.68836367, 'severe': 273951009.5428664, 'probability_weighted': 118650358.4389918}"
+Scenario,Severe excluded from weighted ECL,Yes,PASS,weighted uses 15/60/25 only
+Reconciliation,Account total to scenario summary,Yes,PASS,total=118650358.44
+Reconciliation,Stage total to account total,Yes,PASS,difference=0.000000
+Reconciliation,Segment total to account total,Yes,PASS,difference=0.000000
+Concentration,dti_band ECL reconciles,Yes,PASS,difference=-0.0000
+Concentration,fico_band ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,home_ownership ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,pd_band ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,purpose ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,risk_grade ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,stage ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,term ECL reconciles,Yes,PASS,difference=0.0000
+Concentration,vintage ECL reconciles,Yes,PASS,difference=-0.0000
+Concentration,Downside uplift uses base ECL denominator,Yes,PASS,max_abs_diff=0.000000000000
+Concentration,Legacy weighted-ECL uplift field removed,Yes,PASS,"['dimension', 'segment_value', 'accounts', 'total_ead', 'weighted_ecl', 'base_ecl', 'downside_ecl', 'stage2_accounts', 'stage3_accounts', 'ecl_rate', 'share_of_total_ecl', 'stage2_share', 'stage3_share', 'downside_uplift_vs_base', 'risk_appetite_status']"
+Benchmark,Exactly one Project 4 reference per scope and segment,Yes,PASS,groups=6; p4_reference_groups=6; max_count=1
+Benchmark,Project 4 benchmark rows have zero difference,Yes,PASS,max_abs_diff=0.00000000
+Benchmark,Risk-grade comparisons use grade-level Project 4 denominator,Yes,PASS,grades=5
+ECL Views,View A account total reconciles,Yes,PASS,account=87487787.66; summary=87487787.66
+ECL Views,View B account total reconciles,Yes,PASS,account=118650358.44; summary=118650358.44
+ECL Views,View A retains all eligible accounts on Stage 1 horizon,Yes,PASS,"{'stage_1_accounts': 186566, 'stage_2_accounts': 0, 'stage_3_accounts': 0}"
+ECL Views,View B is explicitly labeled proxy-staged lifetime sensitivity,Yes,PASS,View B - Proxy-staged lifetime ECL sensitivity
+PD,Lifetime PD formula reconciles,Yes,PASS,max_diff=0.000000000000
+PD,Lifetime PD bounded,Yes,PASS,max=0.866699
+Reports,Sensitivity minimum tests,Yes,PASS,rows=15
+Reports,Assumption bridge closes,Yes,PASS,closing=118650358.44
+Reports,P6 bridge closes,Yes,PASS,closing=118650358.44
+Negative Detector Tests,Duplicate loan ID,Yes,PASS,Duplicate detector fired
+Negative Detector Tests,Missing PD,Yes,PASS,Missing-PD detector fired
+Negative Detector Tests,PD below zero,Yes,PASS,PD range detector fired
+Negative Detector Tests,PD above one,Yes,PASS,PD range detector fired
+Negative Detector Tests,LGD above one,Yes,PASS,LGD range detector fired
+Negative Detector Tests,Negative EAD,Yes,PASS,EAD range detector fired
+Negative Detector Tests,Negative remaining term,Yes,PASS,Term range detector fired
+Negative Detector Tests,Scenario weights mismatch,Yes,PASS,Weight reconciliation fired
+Negative Detector Tests,Invalid stage,Yes,PASS,Stage-domain detector fired
+Negative Detector Tests,Missing EIR,Yes,PASS,Missing-EIR detector fired
+Excel,Workbook has exactly 13 sheets,Yes,PASS,"['00_Read_Me', '01_Input_Data', '02_Assumptions_DQ', '03_SICR_Stage', '04_PD_Term_Structure', '05_LGD_EAD_Discount', '06_ECL_Engine', '07_Sensitivity_Stress', '08_Assumption_Change_Bridge', '09_Segment_Concentration', '10_Risk_Appetite', '11_Reconciliation_Validation', '12_Dashboard_Notes']"
+Excel,Formula audit contains formulas,Yes,PASS,"formulas=30,007"
+Excel,No formula error tokens,Yes,PASS,errors=0
+Excel,Cached Excel formula equals Python sample,Yes,PASS,excel=393.838389; python=393.838389; diff=0.000000
+Excel,Excel/Python reconciliation checks pass,Yes,PASS,"[{'check': 'Excel formula audit population', 'scope': '5k deterministic stratified sample', 'comparison_type': 'Row-count reconciliation', 'python_value': 5000.0, 'excel_cached_or_loaded_value': 5000.0, 'difference': 0.0, 'status': 'PASS', 'note': 'Visible formulas in 06_ECL_Engine; sample stratified by stage, risk grade, term and vintage'}, {'check': '5k formula-sample weighted ECL', 'scope': '5k deterministic stratified sample', 'comparison_type': 'Excel cached formula vs Python', 'python_value': 2345616.1328294524, 'excel_cached_or_loaded_value': 2345616.1328294524, 'difference': 0.0, 'status': 'PASS', 'note': 'This is the actual Excel/Python formula reconciliation'}, {'check': 'Full-portfolio proxy-staged lifetime ECL', 'scope': '186,566-account Python population', 'comparison_type': 'Python output loaded to Excel summary', 'python_value': 118650358.4389918, 'excel_cached_or_loaded_value': 118650358.4389918, 'difference': 0.0, 'status': 'PASS', 'note': 'Loaded summary value; not a full Excel formula recalculation'}]"
+Excel,Formula reconciliation is explicitly scoped to 5k sample,Yes,PASS,"[{'check': '5k formula-sample weighted ECL', 'scope': '5k deterministic stratified sample', 'comparison_type': 'Excel cached formula vs Python', 'python_value': 2345616.1328294524, 'excel_cached_or_loaded_value': 2345616.1328294524, 'difference': 0.0, 'status': 'PASS', 'note': 'This is the actual Excel/Python formula reconciliation'}]"
+Excel,Formula reconciliation sample is stratified,Yes,PASS,"[{'check': '5k formula-sample weighted ECL', 'scope': '5k deterministic stratified sample', 'comparison_type': 'Excel cached formula vs Python', 'python_value': 2345616.1328294524, 'excel_cached_or_loaded_value': 2345616.1328294524, 'difference': 0.0, 'status': 'PASS', 'note': 'This is the actual Excel/Python formula reconciliation'}]"
+Excel,"Full portfolio is labeled loaded summary, not formula recalculation",Yes,PASS,"[{'check': 'Full-portfolio proxy-staged lifetime ECL', 'scope': '186,566-account Python population', 'comparison_type': 'Python output loaded to Excel summary', 'python_value': 118650358.4389918, 'excel_cached_or_loaded_value': 118650358.4389918, 'difference': 0.0, 'status': 'PASS', 'note': 'Loaded summary value; not a full Excel formula recalculation'}]"
+Excel,Stratified formula sample has 5k rows,Yes,PASS,"sample=5,000; coverage_sum=5,000"
+Excel,Stratified sample covers all portfolio strata,Yes,PASS,strata=40; uncovered=0
+Excel,Excel coverage table has required fields,Yes,PASS,"['stage', 'risk_grade', 'term', 'vintage', 'portfolio_count', 'sample_count', 'portfolio_share', 'sample_share', 'absolute_share_difference', 'minimum_rows_per_stratum', 'coverage_status']"
+Excel,Formula sample includes both major loan terms,Yes,PASS,"{'36 months': 3064, '60 months': 1936}"
+Governance,Governance file populated: assumption_register.csv,Yes,PASS,rows=14
+Governance,Governance file populated: p4_risk_appetite_register.csv,Yes,PASS,rows=8
+Governance,Governance file populated: owner_approver_matrix.csv,Yes,PASS,rows=7
+Governance,Governance file populated: management_action_library.csv,Yes,PASS,rows=7
+Governance,Governance file populated: monitoring_plan.csv,Yes,PASS,rows=7
+Governance,Governance file populated: exception_register.csv,Yes,PASS,rows=5
+Governance,Governance file populated: audit_evidence_checklist.csv,Yes,PASS,rows=9
+Macro Provenance,Macro reference has provenance status,Yes,PASS,"['month', 'unrate', 'cpi_yoy', 'fedfunds', 'dgs10', 'yield_curve_proxy', 'stress_unemployment_flag', 'high_rate_flag', 'inverted_curve_flag', 'macro_scenario', 'data_status', 'context_usage']"
+Macro Provenance,Macro reference stops before unavailable 2026-06 CPI release,Yes,PASS,max_month=2026-05-01
+Source Provenance,Source manifest has required lineage columns,Yes,PASS,"['artifact', 'source_version', 'row_count', 'sha256', 'source_series_or_file', 'source_url', 'snapshot_date', 'retrieved_at', 'transformation']"
+Source Provenance,Source manifest hashes populated,Yes,PASS,rows=11
+Source Provenance,Analytical input hash reconciles to manifest,Yes,PASS,"[{'artifact': 'Project 4 analytical input', 'source_version': 'Project 4 v1.2.2', 'row_count': 186566.0, 'sha256': '99BE67E597F4ADB2EDB44E97E0CCAAA877AA05379955DDA8FF43E17B66189FEB', 'source_series_or_file': 'data/project4_ecl_input.csv.gz', 'source_url': 'Packaged project artifact; upstream Project 0/Project 6 lineage documented in DATA_ACCESS.md', 'snapshot_date': '2026-07-11', 'retrieved_at': '2026-07-11', 'transformation': 'Positive contractual-balance proxy population prepared by script 01'}]"
+Source Provenance,FRED manifest includes source series IDs,Yes,PASS,"[{'artifact': 'FRED macro context', 'source_version': 'Observed context cutoff through 2026-05-01', 'row_count': 233.0, 'sha256': '6D7065A6E17C94C1254BE72B97829134364C5223959866A815C3A70C89804273', 'source_series_or_file': 'FRED UNRATE, CPIAUCSL, FEDFUNDS, DGS10', 'source_url': 'https://fred.stlouisfed.org/series/UNRATE; https://fred.stlouisfed.org/series/CPIAUCSL; https://fred.stlouisfed.org/series/FEDFUNDS; https://fred.stlouisfed.org/series/DGS10', 'snapshot_date': '2026-07-11', 'retrieved_at': '2026-07-11', 'transformation': 'Historical/context macro snapshot; post-2018 values are scenario context only'}]"
+Claims,Required non-production disclaimer,Yes,PASS,Disclaimer visible in README
+Claims,Stage 3 limitation visible,Yes,PASS,README explicitly states limitation
+Claims,Population wording is positive contractual-balance proxy,Yes,PASS,Population claim is evidence-aligned
+Claims,"Macro claim is scenario/parameter stress, not fitted model",Yes,PASS,Macro claim is bounded
+Claims,Independent review is not overclaimed,Yes,PASS,Self-validation and independent review are separated
+Reproducibility,Pinned requirements file covers runtime packages,Yes,PASS,numpy==2.4.4; pandas==3.0.2; matplotlib==3.10.9; XlsxWriter==3.2.9; openpyxl==3.1.5; 
+Reproducibility,No personal Windows user path remains in scripts,Yes,PASS,scripts scanned for personal path
+Claims,Risk committee memo includes order-dependency caveat,Yes,PASS,Attribution caveat visible
+Claims,Risk committee memo highlights EAD sensitivity,Yes,PASS,EAD sensitivity conclusion visible
+Claims,Main report explains Grade D benchmark divergence,Yes,PASS,Grade D explanation visible
+Claims,Limitation note opens with broad Stage 2 proxy warning,Yes,PASS,Stage 2 production-use warning visible
+Claims,Stage 2 driver note explains trigger dependence,Yes,PASS,Trigger dependence visible
+Governance,Management action library includes EAD methodology review,Yes,PASS,"[{'trigger': 'Stage 2 share >25%', 'investigation': 'Review proxy-stage drivers and data limitations', 'management_action': 'Obtain longitudinal PD/DPD; do not use for provision', 'owner': 'Portfolio Risk', 'target_timing': '30 days'}, {'trigger': 'Downside uplift >50%', 'investigation': 'Review scenario and segment contribution', 'management_action': 'Assess provision/buffer sensitivity', 'owner': 'CRO/CFO', 'target_timing': 'Next committee'}, {'trigger': 'Severe uplift >125%', 'investigation': 'Tail-risk review', 'management_action': 'Contingency and concentration limits', 'owner': 'CRO', 'target_timing': 'Next committee'}, {'trigger': 'Top segment concentration >40%', 'investigation': 'Term/purpose RCA', 'management_action': 'Exposure, term and pricing review', 'owner': 'Credit Policy', 'target_timing': '60 days'}, {'trigger': 'EAD methodology impact exceeds materiality threshold', 'investigation': 'Compare constant, amortising and actual servicing-balance approaches', 'management_action': 'Obtain reporting-date balances and contractual cash-flow schedules; approve an EAD methodology before provisioning use', 'owner': 'Finance / Credit Risk / Data Owner', 'target_timing': 'Next committee'}, {'trigger': 'Missing critical data >5%', 'investigation': 'Data lineage RCA', 'management_action': 'Release hold and remediation', 'owner': 'Data Owner', 'target_timing': 'Immediate'}, {'trigger': 'Calibration gap >3pp', 'investigation': 'Observed vs predicted review', 'management_action': 'Recalibrate or management overlay', 'owner': 'Model Risk', 'target_timing': 'Quarterly'}]"
+Packaging,Full ZIP forward-slash paths,Yes,PASS,entries=106; backslash_entries=0
+Packaging,Light ZIP forward-slash paths,Yes,PASS,entries=98; backslash_entries=0

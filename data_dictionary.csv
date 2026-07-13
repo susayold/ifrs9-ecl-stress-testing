@@ -1,0 +1,13 @@
+field,definition,classification
+loan_id,Unique account key,Observed
+stage,Primary proxy stage after hierarchy,Derived/proxy
+pd_origination_proxy,Frozen P3/P6 origination-risk estimate,Proxy
+pd_current_proxy,Computational fallback equal to origination PD,Unavailable as genuine current PD
+pd_12m,Annual PD used for scenario term structure,Proxy
+pd_lifetime,Cumulative PD over remaining term,Derived
+lgd_base,Loan-level P3/P6 FICO proxy,Proxy
+ead_current,Contractual outstanding balance at reporting date,Proxy
+eir_proxy,Observed contractual interest rate,Proxy for EIR
+ecl_weighted,15/60/25 probability-weighted ECL,Derived
+ecl_data_supported_12m_weighted,View A probability-weighted ECL with all eligible accounts on a maximum 12-month horizon,Derived evidence-constrained proxy view
+bad_flag,Historical terminal outcome for validation only,Observed/derived; prohibited from staging

@@ -1,0 +1,6 @@
+exception_id,exception,severity,impact,remediation,owner,status
+EX001,No reporting-date current PD,High,Relative SICR unavailable,Acquire longitudinal PD snapshots,Model Owner,Open
+EX002,No dated Stage 3 indicator,High,Stage 3 not assessable,Acquire DPD/status snapshot and default dates,Data Owner,Open
+EX003,Contractual EAD proxy,Medium,May differ from servicing balance,Reconcile to current principal ledger,Finance Reviewer,Open
+EX004,Proxy LGD,Medium,No workout recovery calibration,Acquire recovery cash flows,Credit Risk,Open
+EX005,Scenario multipliers,Medium,No fitted macro satellite model,Calibrate with internal time series,Scenario Owner,Open

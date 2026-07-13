@@ -1,0 +1,12 @@
+check_name,critical,status,evidence
+Relative SICR eligibility measured,Yes,PASS,0.00%; zero is accepted and disclosed
+No fixed relative-SICR target imposed,Yes,PASS,Eligibility is data-driven
+Pre-engine Stage 3 uses valid indicators only,Yes,PASS,0.00%; no valid reporting-date indicator exists
+Future bad_flag excluded from staging,Yes,PASS,Field retained for validation only
+Pre-engine Stage 2 estimated by trigger set,Yes,PASS,Watchlist proxy share 48.30%
+Selected EAD basis reconciles,Yes,PASS,Derived reporting-date EAD 1178651014.66; account-level calculation retained
+Estimated stage and exception counts documented,Yes,PASS,"Stage 2 proxy 48.30%; Stage 3 0.00%; eligible 186,566"
+Input contract complete,Yes,PASS,23 fields classified
+Status multiplier leakage decision locked,Yes,PASS,Terminal label rejected; synthetic controls only
+Movement approach locked,Yes,PASS,Same-population assumption-change bridge
+Project 6 common-population scope locked,Yes,PASS,"Eligible positive-balance proxy population 186,566"

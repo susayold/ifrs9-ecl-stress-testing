@@ -1,0 +1,6 @@
+status,multiplier,source_classification,decision
+Current,1.0,Illustrative,Synthetic controls only
+In Grace Period,1.5,Illustrative,No date-aligned status calibration
+Late 16-30,2.0,Illustrative,No date-aligned status calibration
+Late 31-120,3.0,Illustrative,No date-aligned status calibration
+Default/Charged Off,,Stage 3 backstop,Synthetic only in current data

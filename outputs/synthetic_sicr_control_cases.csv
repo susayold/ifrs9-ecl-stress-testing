@@ -1,0 +1,9 @@
+case_id,pd_origination,pd_current,dpd,signal,expected_stage,expected_reason,relative_multiplier,scope
+SICR001,0.08,0.08,,Current,Stage 1,No deterioration,1.0,Synthetic controls testing only; excluded from portfolio results
+SICR002,0.08,0.16,,Synthetic 2x,Stage 2,2x sensitivity case,2.0,Synthetic controls testing only; excluded from portfolio results
+SICR003,0.08,0.24,,Synthetic 3x,Stage 2,3x relative trigger,3.0,Synthetic controls testing only; excluded from portfolio results
+SICR004,0.08,0.32,,Synthetic 4x,Stage 2,4x relative trigger,4.0,Synthetic controls testing only; excluded from portfolio results
+SICR005,0.08,0.08,31.0,Synthetic DPD,Stage 2,30+ DPD backstop,1.0,Synthetic controls testing only; excluded from portfolio results
+SICR006,0.08,0.08,91.0,Synthetic DPD,Stage 3,90+ DPD backstop,1.0,Synthetic controls testing only; excluded from portfolio results
+SICR007,0.08,0.08,,Synthetic default,Stage 3,Credit-impaired backstop,1.0,Synthetic controls testing only; excluded from portfolio results
+SICR008,,0.1,,Missing origination PD,Exception,Critical data exception,,Synthetic controls testing only; excluded from portfolio results

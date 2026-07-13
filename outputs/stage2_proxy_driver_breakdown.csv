@@ -1,0 +1,2 @@
+stage2_proxy_driver,accounts,ead,avg_pd_12m,observed_bad_rate_validation_only,stage2_account_share,stage2_ead_share,interpretation
+Both D/E grade and PD >= 20%,90111,530587218.62699604,0.25557295681056175,0.2748499073365072,1.0,1.0,Diagnostic only; explains which component of the disclosed Stage 2 proxy is driving allocation
