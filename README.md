@@ -1,6 +1,12 @@
 # IFRS 9-Style ECL & Stress Testing
 
-## [OPEN LIVE PROJECT](https://susayold.github.io/ifrs9-ecl-stress-testing/)
+<p align="left">
+  <a href="https://susayold.github.io/ifrs9-ecl-stress-testing/">
+    <img src="https://img.shields.io/badge/VIEW_LIVE_PROJECT-6955A0?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" height="40" alt="View live IFRS 9 ECL and Stress Testing project">
+  </a>
+</p>
+
+**Live website:** [English / Tiếng Việt](https://susayold.github.io/ifrs9-ecl-stress-testing/)
 
 Interactive website with English and Vietnamese views. The live project is the recommended starting point.
 
