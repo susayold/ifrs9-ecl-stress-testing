@@ -1,7 +1,7 @@
 window.PORTFOLIO_PROJECTS = {
   "4": {
     number: "04",
-    status: "Gold v1.2.2 - recruiter ready",
+    status: "Completed | Analytical controls validated",
     statusClass: "complete",
     accent: "#6955a0",
     category: "Financial Risk Modeling",
@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = {
       output: "Two separated ECL views, account-level cash-shortfall logic, scenario stress, sensitivity, reverse stress, concentration, bridges, a formula-audited Excel model and a risk committee memo."
     },
     dataLayers: [
-      { meta: "Common population", title: "186,566 positive balance proxies", text: "Deterministic overlap between P6 policy accounts and enriched accepted-loan terms; positive balance does not prove active servicing." },
+      { meta: "Common population", title: "186,566 positive balance proxies", text: "Deterministic overlap between policy accounts from the Risk System Rule Implementation project and enriched accepted-loan terms; positive balance does not prove active servicing." },
       { meta: "View A", title: "Evidence-constrained 12-month ECL", text: "All eligible accounts remain on a 12-month horizon because reliable current SICR and Stage 3 indicators are unavailable." },
       { meta: "View B", title: "Proxy-staged lifetime sensitivity", text: "D/E grade or origination PD >= 20% creates a disclosed Stage 2 watchlist proxy for management sensitivity only." },
       { meta: "Scenario context", title: "Macro-informed parameter multipliers", text: "Upside, base and downside are probability weighted; severe stress is separate. No fitted macro satellite model is claimed." }
@@ -35,11 +35,11 @@ window.PORTFOLIO_PROJECTS = {
     ],
     process: [
       { title: "Lock methodology before calculation", text: "Define reporting date, population, PD basis, stage hierarchy, EAD/LGD/EIR assumptions and stop controls.", evidence: "Phase 1 gate 11/11 PASS" },
-      { title: "Reconcile the eligible population", text: "Bridge P6 policy accounts to enriched contractual fields and retain positive reporting-date balance proxies.", evidence: "186,566 accounts" },
+      { title: "Reconcile the eligible population", text: "Bridge policy accounts from the Risk System Rule Implementation project to enriched contractual fields and retain positive reporting-date balance proxies.", evidence: "186,566 accounts" },
       { title: "Build PD term structure and stage views", text: "Calculate monthly marginal PD and separate View A 12-month evidence from View B lifetime proxy sensitivity.", evidence: "Stage 1/2 account-level outputs" },
       { title: "Estimate LGD, EAD and discounting", text: "Apply frozen FICO-based LGD proxies, contractual-balance EAD and observed rate as EIR proxy.", evidence: "$1.179B current EAD proxy" },
       { title: "Run scenarios and sensitivities", text: "Calculate upside, base, downside, severe stress, 15 sensitivities and reverse-stress thresholds.", evidence: "+53.85% downside; +152.34% severe" },
-      { title: "Explain movements and concentrations", text: "Produce same-population assumption-change and P6-to-P4 bridges; rank term, purpose and grade concentrations.", evidence: "60-month term = 65.42% of ECL" },
+      { title: "Explain movements and concentrations", text: "Produce same-population bridges from policy inputs to ECL outputs and rank term, purpose and grade concentrations.", evidence: "60-month term = 65.42% of ECL" },
       { title: "Audit formulas and governance", text: "Reconcile 5,000 stratified Excel formula rows to Python, run negative tests and prepare independent-review evidence.", evidence: "156/156 self-validation" }
     ],
     resultTables: [
@@ -94,7 +94,7 @@ window.PORTFOLIO_PROJECTS = {
       { src: "assets/images/p4-concentration.png", alt: "Expected credit loss concentration by portfolio segment", caption: "Concentration: 60-month loans dominate the weighted ECL view." }
     ],
     validation: {
-      headline: "Gold v1.2.2 passed author self-validation and clean-package reruns; independent sign-off remains open.",
+      headline: "Methodology, formula reconciliation, scenario and clean-package controls passed; independent organisational sign-off remains outside scope.",
       cards: [
         { title: "Methodology gate", text: "11 of 11 pre-engine controls passed." },
         { title: "Self-validation", text: "156 of 156 checks passed with no critical failures." },
@@ -103,7 +103,7 @@ window.PORTFOLIO_PROJECTS = {
       ]
     },
     limitations: [
-      "This is an IFRS 9-style educational framework, not an audited accounting allowance or production provisioning engine.",
+      "This is an independent IFRS 9-style analytical framework, not an audited accounting allowance or production provisioning engine.",
       "No date-aligned current PD, monthly DPD history, valid reporting-date Stage 3 signal or observed servicing balance is available.",
       "View B Stage 2 is a high-risk/watchlist proxy and must not be represented as observed SICR.",
       "Macro scenarios are parameter stresses informed by macro context, not a fitted causal satellite model.",
@@ -115,13 +115,12 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Accounting-risk judgment", text: "I can distinguish analytical sensitivity from an accounting provision and state missing evidence clearly." }
     ],
     artifacts: [
-      { label: "Open complete FINAL package", type: "HTML", href: "OPEN_THIS_FIRST.html", detail: "Original reports, scripts, data, models and validation evidence" },
-      { label: "Project 4 README", type: "MD", href: "evidence/project-4/README.md", detail: "Run modes, results and critical limitation" },
+      { label: "IFRS 9 ECL & Stress Testing README", type: "MD", href: "evidence/project-4/README.md", detail: "Run modes, results and critical limitation" },
       { label: "Recruiter summary", type: "MD", href: "evidence/project-4/recruiter_summary.md", detail: "One-page case study" },
       { label: "Risk committee memo", type: "MD", href: "evidence/project-4/risk_committee_memo.md", detail: "Conclusions and actions" },
       { label: "Validation report", type: "MD", href: "evidence/project-4/validation_report.md", detail: "156/156 result and scope" },
       { label: "Scenario ECL summary", type: "CSV", href: "evidence/project-4/scenario_ecl_summary.csv", detail: "Scenario-level totals and rates" }
     ],
-    next: { href: "#artifacts", label: "Evidence pack", title: "Supporting artifacts" }
+    next: { href: "#artifacts", label: "Evidence pack", title: "Supporting evidence" }
   }
 };
