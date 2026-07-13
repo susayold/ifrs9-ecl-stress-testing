@@ -10,8 +10,8 @@ window.PORTFOLIO_PROJECTS = {
     tags: ["IFRS 9-style", "ECL", "PD/LGD/EAD", "Staging", "Stress testing", "Scenario weighting", "Excel/Python reconciliation", "Risk committee"],
     metrics: [
       { value: "186,566", label: "Eligible proxy accounts" },
-      { value: "$1.179B", label: "Current EAD proxy" },
-      { value: "$118.65M", label: "Weighted lifetime sensitivity" },
+      { value: "1.179B", label: "Current EAD-proxy units" },
+      { value: "118.65M", label: "Probability-weighted ECL-proxy units" },
       { value: "+53.85%", label: "Downside uplift vs base" },
       { value: "156/156", label: "Self-validation checks passed" }
     ],
@@ -37,7 +37,7 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Lock methodology before calculation", text: "Define reporting date, population, PD basis, stage hierarchy, EAD/LGD/EIR assumptions and stop controls.", evidence: "Methodology definition controls: 11/11 passed" },
       { title: "Reconcile the eligible population", text: "Bridge policy accounts from the Risk System Rule Implementation project to enriched contractual fields and retain positive reporting-date balance proxies.", evidence: "186,566 accounts" },
       { title: "Build PD term structure and stage views", text: "Calculate monthly marginal PD and separate View A 12-month evidence from View B lifetime proxy sensitivity.", evidence: "Stage 1/2 account-level outputs" },
-      { title: "Estimate LGD, EAD and discounting", text: "Apply frozen FICO-based LGD proxies, contractual-balance EAD and observed rate as EIR proxy.", evidence: "$1.179B current EAD proxy" },
+      { title: "Estimate LGD, EAD and discounting", text: "Apply frozen FICO-based LGD proxies, contractual-balance EAD and observed rate as EIR proxy.", evidence: "1.179B EAD-proxy units" },
       { title: "Run scenarios and sensitivities", text: "Calculate upside, base, downside, severe stress, 15 sensitivities and reverse-stress thresholds.", evidence: "+53.85% downside; +152.34% severe" },
       { title: "Explain movements and concentrations", text: "Produce same-population bridges from policy inputs to ECL outputs and rank term, purpose and grade concentrations.", evidence: "60-month term = 65.42% of ECL" },
       { title: "Audit formulas and governance", text: "Reconcile 5,000 stratified Excel formula rows to Python, run negative tests and prepare independent-review evidence.", evidence: "156/156 self-validation" }
@@ -48,11 +48,11 @@ window.PORTFOLIO_PROJECTS = {
         note: "Severe stress is a tail scenario and has zero probability weight in the probability-weighted view.",
         headers: ["Scenario", "Total ECL", "ECL rate", "Uplift vs base"],
         rows: [
-          ["Upside", "$78.35M", "6.65%", "-27.83%"],
-          ["Base", "$108.57M", "9.21%", "0.00%"],
-          ["Downside", "$167.03M", "14.17%", "+53.85%"],
-          ["Severe", "$273.95M", "23.24%", "+152.34%"],
-          ["Probability weighted", "$118.65M", "10.07%", "+9.29%"]
+          ["Upside", "78.35M ECL-proxy units", "6.65%", "-27.83%"],
+          ["Base", "108.57M ECL-proxy units", "9.21%", "0.00%"],
+          ["Downside", "167.03M ECL-proxy units", "14.17%", "+53.85%"],
+          ["Severe", "273.95M ECL-proxy units", "23.24%", "+152.34%"],
+          ["Probability weighted", "118.65M ECL-proxy units", "10.07%", "+9.29%"]
         ]
       },
       {
@@ -60,9 +60,9 @@ window.PORTFOLIO_PROJECTS = {
         note: "Stage 2 is a watchlist proxy, not observed SICR. Stage 3 is not assessable from the primary data.",
         headers: ["Stage", "Accounts", "Account share", "Weighted ECL", "ECL share"],
         rows: [
-          ["Stage 1", "96,455", "51.70%", "$31.84M", "26.83%"],
-          ["Stage 2 proxy", "90,111", "48.30%", "$86.81M", "73.17%"],
-          ["Stage 3", "0", "Not assessable", "$0", "Not assessable"]
+          ["Stage 1", "96,455", "51.70%", "31.84M ECL-proxy units", "26.83%"],
+          ["Stage 2 proxy", "90,111", "48.30%", "86.81M ECL-proxy units", "73.17%"],
+          ["Stage 3", "0", "Not assessable", "0 ECL-proxy units", "Not assessable"]
         ]
       },
       {
@@ -85,7 +85,7 @@ window.PORTFOLIO_PROJECTS = {
       { tone: "info", text: "Primary Stage 3 is not zero risk; it is not assessable because a valid reporting-date indicator is absent." }
     ],
     decision: {
-      finding: "Lifetime horizon and the broad Stage 2 proxy add $31.2M versus the evidence-constrained 12-month view. Downside and term concentration are material, but the result cannot be treated as an accounting allowance.",
+      finding: "Lifetime horizon and the broad Stage 2 proxy add 31.2M ECL-proxy units versus the evidence-constrained 12-month view. Downside and term concentration are material, but the result cannot be treated as an accounting allowance.",
       recommendation: "Use the framework for sensitivity, data-gap prioritization and risk committee discussion. Acquire longitudinal PD/DPD, observed balances, recoveries and valid Stage 3 evidence before production provisioning."
     },
     charts: [

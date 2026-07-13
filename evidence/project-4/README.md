@@ -8,7 +8,7 @@ This project converts **186,566 positive contractual-balance proxy accounts** in
 
 | Result | Value | Senior interpretation |
 |---|---:|---|
-| Current EAD proxy | $1.18B | Contractual-balance estimate at 2018-12-31 |
+| Current EAD-proxy units | $1.18B | Contractual-balance estimate at 2018-12-31 |
 | View A: evidence-constrained proxy 12-month ECL | $87.5M | 7.42% of EAD; all eligible accounts retained at 12 months because SICR/Stage 3 are not assessable |
 | View B: proxy-staged lifetime ECL sensitivity | $118.7M | 10.07% of EAD; management sensitivity, not an accounting allowance |
 | Increment from View A to View B | $31.2M | 35.62% from applying the disclosed Stage 2 proxy and lifetime horizon |

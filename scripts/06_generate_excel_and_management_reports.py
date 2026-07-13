@@ -192,7 +192,7 @@ def generate_visuals(scenario: pd.DataFrame, stage: pd.DataFrame, concentration:
     colors = ["#3B8C88", "#40566F", "#D9982F", "#B84A45", "#6E7F42"]
     fig, ax = plt.subplots(figsize=(10, 5.5))
     bars = ax.bar(chart["scenario"], chart["total_ecl"] / 1e6, color=colors)
-    ax.set_ylabel("ECL (USD millions)")
+    ax.set_ylabel("ECL-proxy units (millions)")
     ax.set_title("Expected Credit Loss by Scenario")
     ax.tick_params(axis="x", rotation=18)
     ax.bar_label(bars, fmt="%.1f", padding=3)
@@ -203,7 +203,7 @@ def generate_visuals(scenario: pd.DataFrame, stage: pd.DataFrame, concentration:
     stage_plot = stage[stage["stage"].isin(["Stage 1", "Stage 2", "Stage 3"])].copy()
     fig, ax = plt.subplots(figsize=(8.5, 5.2))
     bars = ax.bar(stage_plot["stage"], stage_plot["ecl_weighted"] / 1e6, color=["#3B8C88", "#D9982F", "#B84A45"])
-    ax.set_ylabel("Weighted ECL (USD millions)")
+    ax.set_ylabel("Weighted ECL-proxy units (millions)")
     ax.set_title("Weighted ECL by Proxy Stage")
     ax.bar_label(bars, fmt="%.1f", padding=3)
     fig.tight_layout()
@@ -215,7 +215,7 @@ def generate_visuals(scenario: pd.DataFrame, stage: pd.DataFrame, concentration:
     top = top.sort_values("weighted_ecl")
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.barh(top["label"], top["weighted_ecl"] / 1e6, color="#40566F")
-    ax.set_xlabel("Weighted ECL (USD millions)")
+    ax.set_xlabel("Weighted ECL-proxy units (millions)")
     ax.set_title("Largest Term and Purpose Concentrations")
     fig.tight_layout()
     fig.savefig(VISUALS / "ecl_concentration.png", dpi=160)
@@ -675,7 +675,7 @@ This project converts **{len(account):,} positive contractual-balance proxy acco
 
 | Result | Value | Senior interpretation |
 |---|---:|---|
-| Current EAD proxy | {money(ead)} | Contractual-balance estimate at 2018-12-31 |
+| Current EAD-proxy units | {money(ead)} | Contractual-balance estimate at 2018-12-31 |
 | View A: evidence-constrained proxy 12-month ECL | {money(view_a.total_ecl)} | {pct(view_a.ecl_rate)} of EAD; all eligible accounts retained at 12 months because SICR/Stage 3 are not assessable |
 | View B: proxy-staged lifetime ECL sensitivity | {money(view_b.total_ecl)} | {pct(view_b.ecl_rate)} of EAD; management sensitivity, not an accounting allowance |
 | Increment from View A to View B | {money(view_b.difference_vs_view_a)} | {pct(view_b.difference_pct_vs_view_a)} from applying the disclosed Stage 2 proxy and lifetime horizon |
