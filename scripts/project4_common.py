@@ -149,6 +149,10 @@ def calculate_ecl_vector(
     flat_lgd: float | None = None,
     apply_discount: bool = True,
 ) -> np.ndarray:
+    if ead_mode not in ("constant", "linear"):
+        raise ValueError("ead_mode must be 'constant' or 'linear'")
+    if stage_override is not None and not stage_override.index.equals(frame.index):
+        raise ValueError("stage_override index must match the input account order")
     annual_pd = np.clip(frame["pd_12m"].to_numpy(dtype=float) * pd_multiplier, 0.000001, 0.9999)
     monthly_hazard = 1.0 - np.power(1.0 - annual_pd, 1.0 / 12.0)
     lgd = (
