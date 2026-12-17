@@ -37,3 +37,13 @@ class EclInputs(unittest.TestCase):
         linear = calculate_ecl_vector(self.frame, ead_mode="linear")
         np.testing.assert_allclose(flat, [5., 9.5])
         self.assertTrue(np.all((linear > 0) & (linear < flat)))
+
+    def test_invalid_stage_is_not_treated_as_lifetime(self):
+        for value in ("Stage2", "Exception", None, pd.NA):
+            stage = self.frame.stage.copy()
+            stage.iloc[0] = value
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "quarantine"):
+                    calculate_ecl_vector(self.frame.assign(stage=stage))
+                with self.assertRaisesRegex(ValueError, "quarantine"):
+                    calculate_ecl_vector(self.frame, stage_override=stage)
