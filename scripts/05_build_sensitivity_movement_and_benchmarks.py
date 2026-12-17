@@ -18,11 +18,12 @@ from project4_common import (
     money,
     pct,
     require_phase1_gate,
+    scenario_weights,
     write_markdown,
 )
 
 
-CURRENT_WEIGHTS = {"upside": 0.15, "base": 0.60, "downside": 0.25}
+CURRENT_WEIGHTS = scenario_weights()
 PRIOR_WEIGHTS = {"upside": 0.20, "base": 0.65, "downside": 0.15}
 
 
@@ -45,7 +46,7 @@ def weighted_total(
     apply_discount: bool = True,
     ead_scale: float = 1.0,
 ) -> float:
-    weights = weights or CURRENT_WEIGHTS
+    weights = scenario_weights(weights)
     total = 0.0
     for scenario in SCENARIOS:
         if scenario.scenario_id not in weights:
