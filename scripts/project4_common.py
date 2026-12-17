@@ -149,6 +149,14 @@ def calculate_ecl_vector(
     flat_lgd: float | None = None,
     apply_discount: bool = True,
 ) -> np.ndarray:
+    if ead_mode not in ("constant", "linear"):
+        raise ValueError("ead_mode must be 'constant' or 'linear'")
+    if stage_override is not None and not stage_override.index.equals(frame.index):
+        raise ValueError("stage_override index must match the input account order")
+    stage_values = stage_override if stage_override is not None else frame["stage"]
+    if not stage_values.isin(("Stage 1", "Stage 2", "Stage 3")).all():
+        raise ValueError("ECL requires Stage 1, Stage 2 or Stage 3; quarantine invalid or exception rows")
+    stage = stage_values.to_numpy()
     annual_pd = np.clip(frame["pd_12m"].to_numpy(dtype=float) * pd_multiplier, 0.000001, 0.9999)
     monthly_hazard = 1.0 - np.power(1.0 - annual_pd, 1.0 / 12.0)
     lgd = (
@@ -159,7 +167,6 @@ def calculate_ecl_vector(
     lgd = np.clip(lgd * lgd_multiplier, 0.0, 1.0)
     ead = np.maximum(frame["ead_current"].to_numpy(dtype=float) * ead_multiplier, 0.0)
     eir = np.maximum(frame["eir_proxy"].to_numpy(dtype=float) + eir_shift, 0.0)
-    stage = (stage_override if stage_override is not None else frame["stage"]).astype(str).to_numpy()
     remaining = frame["remaining_term_months"].to_numpy(dtype=int)
     horizon = np.where(stage == "Stage 1", np.minimum(remaining, 12), remaining)
     horizon = np.where(stage == "Stage 3", 0, np.maximum(horizon, 0)).astype(int)
