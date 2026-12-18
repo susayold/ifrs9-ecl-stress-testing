@@ -63,10 +63,8 @@ def main() -> None:
             ead_multiplier=scenario.ead_multiplier,
             stage_override=data_supported_stage,
         )
-    frame["ecl_data_supported_12m_weighted"] = (
-        frame["ecl_data_supported_12m_upside"] * 0.15
-        + frame["ecl_data_supported_12m_base"] * 0.60
-        + frame["ecl_data_supported_12m_downside"] * 0.25
+    frame["ecl_data_supported_12m_weighted"] = weighted_ecl_from_columns(
+        frame, prefix="ecl_data_supported_12m_"
     )
     frame["segment"] = frame["purpose"].fillna("Unknown")
     frame["pd_band"] = pd.cut(

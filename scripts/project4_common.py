@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import logging
+import math
+from numbers import Real
 from logging.handlers import RotatingFileHandler
 import os
 from dataclasses import dataclass
@@ -196,9 +198,27 @@ def calculate_ecl_vector(
     return result
 
 
-def weighted_ecl_from_columns(frame: pd.DataFrame, weights: dict[str, float] | None = None) -> pd.Series:
-    weights = weights or {s.scenario_id: s.weight for s in SCENARIOS if s.weighted}
-    return sum(frame[f"ecl_{scenario}"] * weight for scenario, weight in weights.items())
+def scenario_weights(weights: dict[str, float] | None = None) -> dict[str, float]:
+    """Validate explicit probabilities. Tail stress is not in the weighted view."""
+    defaults = {s.scenario_id: s.weight for s in SCENARIOS if s.weighted}
+    selected = defaults if weights is None else weights
+    if not isinstance(selected, dict) or selected.keys() != defaults.keys():
+        raise ValueError("Scenario weights must name exactly upside, base and downside")
+    if any(
+        isinstance(weight, bool) or not isinstance(weight, Real)
+        or not math.isfinite(weight) or not 0 <= weight <= 1
+        for weight in selected.values()
+    ):
+        raise ValueError("Scenario weights must be finite probabilities in [0, 1]")
+    if not math.isclose(math.fsum(selected.values()), 1.0, rel_tol=0.0, abs_tol=1e-12):
+        raise ValueError("Scenario weights must sum to 1")
+    return {key: selected[key] for key in defaults}
+
+
+def weighted_ecl_from_columns(
+    frame: pd.DataFrame, weights: dict[str, float] | None = None, *, prefix: str = "ecl_"
+) -> pd.Series:
+    return sum(frame[f"{prefix}{scenario}"] * weight for scenario, weight in scenario_weights(weights).items())
 
 
 def money(value: float) -> str:
