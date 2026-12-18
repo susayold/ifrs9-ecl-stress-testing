@@ -252,6 +252,21 @@ def build_concentration(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True).sort_values(["dimension", "weighted_ecl"], ascending=[True, False])
 
 
+STAGE2_RED_LIMIT = 0.25
+
+
+def stage2_threshold_note(share: float) -> str:
+    position = "above" if share > STAGE2_RED_LIMIT else "at" if share == STAGE2_RED_LIMIT else "below"
+    note = (
+        f"Stage 2 proxy share: **{pct(share)}**. The unrounded share is {position} the "
+        f"illustrative {STAGE2_RED_LIMIT:.0%} threshold (red only above it). "
+        "This proxy allocation is not observed SICR."
+    )
+    if share > STAGE2_RED_LIMIT:
+        note += " Review whether the proxy staging rule is too broad for production use."
+    return note
+
+
 def main() -> None:
     started = time.time()
     require_phase1_gate()
@@ -353,7 +368,7 @@ The values are not expected to match: P6 is a policy simulation on historical bo
     appetite = pd.DataFrame(
         [
             ("Weighted ECL vs base budget", p4_weighted / base_total - 1, "<=10% uplift", "GREEN" if p4_weighted <= base_total * 1.10 else "RED", "Illustrative base budget"),
-            ("Stage 2 share", stage2_share, "<=15% green; >25% red", "RED" if stage2_share > 0.25 else "YELLOW" if stage2_share > 0.15 else "GREEN", "Proxy allocation; not observed SICR"),
+            ("Stage 2 share", stage2_share, f"<=15% green; >{STAGE2_RED_LIMIT:.0%} red", "RED" if stage2_share > STAGE2_RED_LIMIT else "YELLOW" if stage2_share > 0.15 else "GREEN", "Proxy allocation; not observed SICR"),
             ("Stage 3 share", 0.0, "<=5%", "NOT ASSESSABLE", "No date-aligned Stage 3 indicator"),
             ("Downside uplift", downside / base_total - 1, "<=25% green; >50% red", "RED" if downside / base_total - 1 > 0.50 else "YELLOW", "Scenario assumption"),
             ("Severe uplift", severe / base_total - 1, "<=75% green; >125% red", "RED" if severe / base_total - 1 > 1.25 else "YELLOW", "Tail stress, not weighted"),
@@ -393,7 +408,7 @@ The values are not expected to match: P6 is a policy simulation on historical bo
 - Base probability-weighted ECL: **{money(p4_weighted)}**.
 - A portfolio PD scale of approximately **{pd_break:.2f}x** increases weighted ECL by 50%.
 - The first tested combination that approximately doubles ECL is **PD {combined[0]:.1f}x plus LGD {combined[1]:.0%}p**, producing **{money(combined[2])}**.
-- Stage 2 proxy share is already **{pct(stage2_share)}**, above the illustrative 25% red threshold; management should treat this primarily as evidence that the proxy staging rule is too broad for production use.
+- {stage2_threshold_note(stage2_share)}
 
 These are reverse-engineered educational stress thresholds, not regulatory capital limits.
 """,
