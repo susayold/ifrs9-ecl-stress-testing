@@ -156,11 +156,29 @@ def create_zip(zip_path: Path, light: bool = False) -> None:
             archive.write(file_path, arcname)
 
 
+def critical_failures(checks: pd.DataFrame) -> pd.DataFrame:
+    return checks.loc[(checks.critical == "Yes") & (checks.status == "FAIL")]
+
+
+def validation_status(checks: pd.DataFrame) -> str:
+    return "PASS" if critical_failures(checks).empty else "FAIL"
+
+
+def zip_path_status(checks: pd.DataFrame) -> str:
+    expected = {"Full ZIP forward-slash paths", "Light ZIP forward-slash paths"}
+    paths = checks.loc[checks.check_name.isin(expected)]
+    if paths.empty:
+        return "NOT CHECKED"
+    if (paths.status != "PASS").any():
+        return "FAIL"
+    return "PASS" if len(paths) == len(expected) and set(paths.check_name) == expected else "INCOMPLETE"
+
+
 def write_validation_report(checks: pd.DataFrame) -> None:
     total = len(checks)
     passed = int((checks.status == "PASS").sum())
     failed = total - passed
-    critical_failed = checks[(checks.critical == "Yes") & (checks.status == "FAIL")]
+    critical_failed = critical_failures(checks)
     failed_text = "No failed checks." if critical_failed.empty else "\n".join(f"- {x}" for x in critical_failed.check_name)
     write_markdown(
         VALIDATION / "validation_report.md",
@@ -172,7 +190,7 @@ Failed: {failed}
 
 ## Result
 
-**{'PASS' if critical_failed.empty else 'FAIL'}**
+**{validation_status(checks)}**
 
 ## Critical Failures
 
@@ -180,11 +198,24 @@ Failed: {failed}
 
 ## Scope Note
 
-Validation covers input contract, population, PD/LGD/EAD ranges, both ECL views, proxy staging, marginal-PD logic, scenario ordering, stress/sensitivity, group-level benchmark denominators, downside-vs-base concentration uplift, P6 bridge, the deterministic stratified 5k Excel formula-cache reconciliation, sample coverage, governance artifacts, negative detector tests and ZIP path portability.
+Validation covers input contract, population, PD/LGD/EAD ranges, both ECL views, proxy staging, marginal-PD logic, scenario ordering, stress/sensitivity, group-level benchmark denominators, downside-vs-base concentration uplift, P6 bridge, the deterministic stratified 5k Excel formula-cache reconciliation, sample coverage, governance artifacts and negative detector tests.
+
+ZIP path portability: **{zip_path_status(checks)}**.
 
 This is author self-validation. Independent review evidence is prepared, but an independent review and sign-off have not been performed. Validation does not convert proxy inputs into production-grade IFRS 9 evidence. Relative SICR and primary Stage 3 remain not assessable because the source lacks date-aligned current-risk data.
 """,
     )
+
+
+def write_validation_evidence(checks: pd.DataFrame, traceability: pd.DataFrame) -> None:
+    traceability = traceability.copy()
+    traceability.loc[traceability.metric_or_artifact == "Final validation", "status"] = validation_status(checks)
+    traceability.to_csv(VALIDATION / "traceability_matrix.csv", index=False)
+    checks[["check_name", "category", "critical", "status"]].to_csv(
+        PROJECT / "validation_checklist.csv", index=False
+    )
+    checks.to_csv(VALIDATION / "validation_checks.csv", index=False)
+    write_validation_report(checks)
 
 
 def main() -> None:
@@ -389,24 +420,15 @@ def main() -> None:
             ("Excel formula audit", "ecl_account_level.csv.gz", "script 06", "Project4_IFRS9_Style_ECL_Model.xlsx", "PASS"),
             ("Excel sample coverage", "ecl_account_level.csv.gz", "script 06", "excel_formula_sample_coverage.csv", "PASS"),
             ("Source manifest", "packaged artifacts", "script 06", "source_manifest.csv", "PASS"),
-            ("Final validation", "all outputs", "script 07", "validation_report.md", "PASS"),
+            ("Final validation", "all outputs", "script 07", "validation_report.md", "NOT CHECKED"),
         ],
         columns=["metric_or_artifact", "source", "script", "output", "status"],
     )
-    traceability.to_csv(VALIDATION / "traceability_matrix.csv", index=False)
-
-    checklist = pd.DataFrame(
-        [(row["check_name"], row["category"], row["critical"], row["status"]) for row in checks],
-        columns=["check_name", "category", "critical", "status"],
-    )
-    checklist.to_csv(PROJECT / "validation_checklist.csv", index=False)
-
     checks_df = pd.DataFrame(checks)
-    checks_df.to_csv(VALIDATION / "validation_checks.csv", index=False)
-    write_validation_report(checks_df)
+    write_validation_evidence(checks_df, traceability)
 
-    if (checks_df.loc[checks_df.critical == "Yes", "status"] == "FAIL").any():
-        failed = checks_df[(checks_df.critical == "Yes") & (checks_df.status == "FAIL")]
+    failed = critical_failures(checks_df)
+    if not failed.empty:
         raise RuntimeError("Critical validation failures: " + ", ".join(failed.check_name))
 
     final_dir = PROJECT.parent / "_final_deliverables"
@@ -421,18 +443,17 @@ def main() -> None:
             backslash_entries = sum("\\" in name for name in names)
             add(checks, "Packaging", label, backslash_entries == 0, f"entries={len(names)}; backslash_entries={backslash_entries}")
         checks_df = pd.DataFrame(checks)
-        checks_df.to_csv(VALIDATION / "validation_checks.csv", index=False)
-        checklist = checks_df[["check_name", "category", "critical", "status"]]
-        checklist.to_csv(PROJECT / "validation_checklist.csv", index=False)
-        write_validation_report(checks_df)
+        write_validation_evidence(checks_df, traceability)
         create_zip(full_zip, light=False)
         create_zip(light_zip, light=True)
 
     total = len(checks_df)
     passed = int((checks_df.status == "PASS").sum())
+    result_status = validation_status(checks_df)
+    package_status = zip_path_status(checks_df)
     readme_path = PROJECT / "README.md"
     readme = readme_path.read_text(encoding="utf-8")
-    validation_block = f"\n## Validation\n\n- Author self-validation checks: **PASS {passed}/{total}**.\n- Phase 1 methodology gate: **PASS 11/11**.\n- Excel/Python formula reconciliation: **PASS on the 5k formula sample**.\n- Negative detector tests: **PASS {len(neg)}/{len(neg)}**; these are detector-unit tests, not end-to-end corrupted-input pipeline tests.\n- Portable ZIP path check: **PASS**.\n- Independent review evidence is prepared; independent review/sign-off has **not** been performed.\n"
+    validation_block = f"\n## Validation\n\n- Author self-validation checks: **{result_status} {passed}/{total}**.\n- Phase 1 methodology gate: **PASS 11/11**.\n- Excel/Python formula reconciliation: **PASS on the 5k formula sample**.\n- Negative detector tests: **PASS {len(neg)}/{len(neg)}**; these are detector-unit tests, not end-to-end corrupted-input pipeline tests.\n- Portable ZIP path check: **{package_status}**.\n- Independent review evidence is prepared; independent review/sign-off has **not** been performed.\n"
     if "## Validation\n" in readme:
         readme = readme.split("## Validation\n")[0].rstrip() + "\n" + validation_block
     else:
@@ -441,25 +462,25 @@ def main() -> None:
     recruiter = PROJECT / "recruiter_summary.md"
     text = recruiter.read_text(encoding="utf-8").replace(
         "Final self-validation is generated by script 07. Independent review evidence is prepared; independent review/sign-off has not been performed.",
-        f"Author self-validation PASS {passed}/{total}; negative detector tests PASS {len(neg)}/{len(neg)}. Independent review evidence is prepared; independent review/sign-off has not been performed.",
+        f"Author self-validation {result_status} {passed}/{total}; negative detector tests PASS {len(neg)}/{len(neg)}. Independent review evidence is prepared; independent review/sign-off has not been performed.",
     )
     recruiter.write_text(text, encoding="utf-8")
     change_log = PROJECT / "change_log.md"
     change_text = change_log.read_text(encoding="utf-8")
-    change_text = change_text.replace("Gold complete; validation PASS", "Gold complete; author self-validation PASS")
-    change_text = change_text.replace("Pending final validation", f"Gold complete; author self-validation PASS {passed}/{total}; independent review not performed")
-    change_text = change_text.replace(
-        "Pending final self-validation; independent review not performed",
-        f"Gold complete; author self-validation PASS {passed}/{total}; independent review not performed",
-    )
+    final_summary = f"Author self-validation {result_status} {passed}/{total}; independent review not performed"
+    if result_status == "PASS":
+        final_summary = "Gold complete; " + final_summary[0].lower() + final_summary[1:]
+    for previous in ("Gold complete; validation PASS", "Pending final validation",
+                     "Pending final self-validation; independent review not performed"):
+        change_text = change_text.replace(previous, final_summary)
     change_log.write_text(change_text, encoding="utf-8")
 
     if os.getenv("PROJECT4_SKIP_PACKAGE") != "1":
         create_zip(full_zip, light=False)
         create_zip(light_zip, light=True)
 
-    logger.info("PASS | checks=%s | runtime=%.2fs", total, time.time() - started)
-    print(f"Final validation PASS | checks={passed}/{total}")
+    logger.info("%s | checks=%s | runtime=%.2fs", result_status, total, time.time() - started)
+    print(f"Final validation {result_status} | checks={passed}/{total}")
     if os.getenv("PROJECT4_SKIP_PACKAGE") != "1":
         print(f"Full ZIP: {full_zip}")
         print(f"Light ZIP: {light_zip}")
